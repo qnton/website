@@ -1,8 +1,7 @@
 ---
 import "@/globals.css";
 
-import instrumentSerif from "@/instrument-serif.woff2?url";
-import satoshiVariable from "@/satoshi-variable.woff2?url";
+import jost from "@/jost-variable.woff2?url";
 
 interface Props {
   title: string;
@@ -18,8 +17,6 @@ const path =
   Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/$/, "") : "";
 const canonicalUrl = new URL(path || "/", `${origin}/`).href;
 const ogImageUrl = `${origin}/og.png`;
-
-const criticalFonts = [instrumentSerif, satoshiVariable];
 
 const personId = `${origin}/#person`;
 const structuredDataJson = JSON.stringify({
@@ -52,17 +49,13 @@ const structuredDataJson = JSON.stringify({
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1" name="viewport" />
-    {
-      criticalFonts.map((href) => (
-        <link
-          rel="preload"
-          href={href}
-          as="font"
-          type="font/woff2"
-          crossorigin="anonymous"
-        />
-      ))
-    }
+    <link
+      rel="preload"
+      href={jost}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <title>{title}</title>
     <meta content={description} name="description" />
     {robots && <meta content={robots} name="robots" />}
@@ -88,13 +81,19 @@ const structuredDataJson = JSON.stringify({
     }
   </head>
   <body>
-    <main
-      class="flex min-h-dvh flex-col px-[clamp(1.5rem,6vw,4rem)] pt-[clamp(3rem,12vh,8rem)] pb-10 text-left"
-      id="main-content"
-    >
-      <div class="max-w-[36rem] flex-1">
-        <slot />
-      </div>
+    <main id="main-content">
+      <header>
+        <svg aria-hidden="true" viewBox="64 162.755 384 186.49">
+          <path
+            d="M64 348.787L136.101 162.755L160.178 162.755L220.881 321.75L280.806 163.213L304.192 163.213L364.434 322.586L424.675 163.213L448 163.213L375.899 349.245L351.892 349.245L292.412 193.451L232.03 349.245L208.024 349.245L147.286 190.159L87.326 348.787Z"
+          ></path>
+        </svg>
+        <div>
+          <p>Anton Werschinin</p>
+          <p>Developer and designer</p>
+        </div>
+      </header>
+      <slot />
     </main>
   </body>
 </html>
