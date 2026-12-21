@@ -23,3 +23,15 @@
 1. Ein Konzept darf Proportionen, Raster und Schrift liefern. Requisiten, die nur auf das Konzept verweisen und sonst nichts tun, bleiben weg.
 2. Prüffrage vor jedem Detail: Was fehlt, wenn es weg ist? Wenn die Antwort "nur die Anspielung" lautet, gar nicht erst einbauen.
 3. Die zweite Regel ist meine Verallgemeinerung aus einer einzelnen Bitte. Gesagt hat Anton nur: Marken weg.
+
+## 2026-12-21: `tasks/todo.md` nach Abschluss entfernen
+
+**Was passiert ist:** Plan und Prüfprotokoll standen in `tasks/todo.md`. Nach dem Einbau blieb die Datei liegen und landete mit im Commit "new design". Beim Aufräumen der ungenutzten Pakete schrieb Anton: "gerne todo.md entfernen auch".
+
+**Ursache:** Die Datei ist Arbeitsmaterial für die laufende Aufgabe. Fertig abgehakt hat sie im Repo keine Aufgabe mehr, liegt aber im Arbeitsverzeichnis und wird mit eingecheckt.
+
+**Regeln:**
+
+1. In diesem Repo `tasks/todo.md` löschen, sobald die Aufgabe abgeschlossen und berichtet ist. Das Ergebnis steht im Abschlussbericht.
+2. Vor dem Abschlussbericht nachsehen, welche Hilfsdateien noch im Arbeitsverzeichnis liegen, und sie entfernen oder nennen.
+3. Die erste Regel ist meine Lesart dieser einen Bitte. `tasks/lessons.md` hat Anton nicht genannt, die bleibt.

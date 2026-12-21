@@ -1,7 +1,6 @@
 import { defineConfig } from "astro/config";
 import mailObfuscation from "astro-mail-obfuscation";
 import sitemap from "@astrojs/sitemap";
-import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://qnt.one/",
@@ -20,7 +19,4 @@ export default defineConfig({
   compressHTML: true,
   trailingSlash: "never",
   server: { port: 3000 },
-  vite: {
-    plugins: [tailwindcss()]
-  }
 });

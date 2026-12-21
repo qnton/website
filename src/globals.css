@@ -1,10 +1,3 @@
-@import "tailwindcss";
-
-@theme inline {
-  --color-surface: oklch(7% 0 0);
-  --color-text-primary: oklch(96% 0 0);
-}
-
 /* Jost (self-hosted, OFL — variable, latin subset) */
 @font-face {
   font-family: "Jost";
@@ -15,18 +8,29 @@
 
 :root {
   color-scheme: dark;
+  --color-surface: oklch(7% 0 0);
+  --color-text-primary: oklch(96% 0 0);
   /* Width of the address field. Its 85:45 shape is a DIN 5008 letter window. */
   --field: 24rem;
+}
+
+body,
+h1,
+p {
+  margin: 0;
 }
 
 body {
   background: var(--color-surface);
   color: var(--color-text-primary);
   font-family: "Jost", "Futura", sans-serif;
+  line-height: 1.5;
   text-transform: lowercase;
   /* A long word breaks instead of widening the page when text is enlarged. */
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
+  /* Keeps iOS from enlarging text on its own when the phone is turned. */
+  -webkit-text-size-adjust: 100%;
 }
 
 ::selection {
@@ -49,6 +53,7 @@ header {
 }
 
 header svg {
+  display: block;
   width: 2.75rem;
   fill: currentColor;
 }
@@ -69,6 +74,7 @@ header p:first-child {
 /* The address field carries the one action. It empties to its outline on
    hover and while pressed. */
 main > a {
+  box-sizing: border-box;
   display: flex;
   align-items: flex-end;
   width: var(--field);
@@ -82,6 +88,9 @@ main > a {
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.01em;
+  text-decoration: none;
+  /* The pressed state below is the touch feedback, not the browser's tint. */
+  -webkit-tap-highlight-color: transparent;
   transition:
     background-color 0.2s,
     color 0.2s;

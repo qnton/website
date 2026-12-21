@@ -14,15 +14,11 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "@tailwindcss/vite": "^4.3.3",
     "astro": "7.1.1",
-    "astro-mail-obfuscation": "^2.3.4",
-    "tailwindcss": "^4.3.3"
+    "astro-mail-obfuscation": "^2.3.4"
   },
   "devDependencies": {
     "prettier": "^3.9.5",
-    "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-tailwindcss": "^0.8.1",
-    "typescript": "^7.0.2"
+    "prettier-plugin-astro": "^0.14.1"
   }
 }
